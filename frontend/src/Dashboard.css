@@ -1,0 +1,4401 @@
+
+/* =========================================================
+   ASTROGUIDE — PREMIUM COSMIC DASHBOARD
+   Dark navy • Antique gold • Responsive layout
+========================================================= */
+
+:root {
+    --ag-bg: #090b14;
+    --ag-sidebar: #0d101c;
+    --ag-panel: #121625;
+    --ag-panel-light: #181d2d;
+    --ag-panel-hover: #1d2234;
+
+    --ag-gold: #d9b879;
+    --ag-gold-light: #f1d9a7;
+    --ag-gold-dark: #a9854c;
+
+    --ag-text: #f3eee5;
+    --ag-text-secondary: #c5bfca;
+    --ag-muted: #918d9c;
+
+    --ag-border: rgba(217, 184, 121, 0.17);
+    --ag-border-light: rgba(255, 255, 255, 0.075);
+
+    --ag-danger: #e49b9b;
+    --ag-success: #a8d9b6;
+
+    --ag-radius: 15px;
+    --ag-transition: 180ms ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    margin: 0;
+    background: var(--ag-bg);
+    color: var(--ag-text);
+    font-family: Inter, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: rgba(217, 184, 121, 0.3);
+    color: white;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.dashboard-layout {
+    min-height: 100vh;
+    display: flex;
+    color: var(--ag-text);
+    background:
+            radial-gradient(ellipse at 80% 0%, rgba(75, 55, 112, 0.13), transparent 40%),
+            var(--ag-bg);
+}
+
+.dashboard-main {
+    width: calc(100% - 245px);
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 245px;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 38px 4.5% 40px;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.dashboard-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+
+    width: 245px;
+    padding: 27px 17px 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+            radial-gradient(ellipse at top left, rgba(104, 77, 138, 0.12), transparent 55%),
+            var(--ag-sidebar);
+
+    border-right: 1px solid var(--ag-border);
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 0 12px 37px;
+
+    color: var(--ag-gold-light);
+    font-size: 23px;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+}
+
+.dashboard-brand > span:first-child {
+    color: var(--ag-gold);
+    font-size: 28px;
+}
+
+.dashboard-brand > span:last-child {
+    color: var(--ag-gold-light);
+}
+
+.sidebar-label {
+    padding: 0 12px 13px;
+
+    color: #777687;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 47px;
+    margin: 3px 0;
+    padding: 12px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    color: #aaa7b5;
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: var(--ag-transition);
+}
+
+.sidebar-link > span {
+    width: 20px;
+    color: var(--ag-gold);
+    font-size: 19px;
+    text-align: center;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    color: var(--ag-gold-light);
+    border-color: rgba(217, 184, 121, 0.2);
+    background: linear-gradient(
+            100deg,
+            rgba(217, 184, 121, 0.13),
+            rgba(217, 184, 121, 0.025)
+    );
+    box-shadow: inset 3px 0 var(--ag-gold);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 12px 0;
+    border-top: 1px solid var(--ag-border-light);
+}
+
+.sidebar-orb {
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(217, 184, 121, 0.4);
+    border-radius: 50%;
+
+    color: var(--ag-gold-light);
+    font-size: 22px;
+}
+
+.sidebar-bottom p {
+    color: #b4afbd;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.sidebar-bottom > span {
+    color: #777687;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.dashboard-topbar {
+    height: 74px;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(11, 13, 22, 0.88);
+    border-bottom: 1px solid var(--ag-border);
+
+    backdrop-filter: blur(16px);
+}
+
+.breadcrumb {
+    color: var(--ag-muted);
+    font-size: 12px;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+    color: #5d5a67;
+}
+
+.breadcrumb strong {
+    color: var(--ag-text);
+    font-weight: 500;
+}
+
+.profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--ag-text-secondary);
+    font-size: 12px;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid rgba(217, 184, 121, 0.4);
+    border-radius: 50%;
+
+    color: var(--ag-gold-light);
+    background: var(--ag-panel-light);
+}
+
+/* =========================================================
+   WELCOME HERO
+========================================================= */
+
+.dashboard-welcome {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    padding: 40px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 19px;
+
+    background:
+            linear-gradient(90deg, rgba(12, 15, 29, 0.97), rgba(12, 15, 29, 0.76)),
+            url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600")
+            center 45% / cover,
+            #151827;
+
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-welcome > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+}
+
+.dashboard-eyebrow,
+.panel-kicker {
+    color: var(--ag-gold);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.dashboard-eyebrow span {
+    margin-right: 7px;
+}
+
+.dashboard-welcome h1 {
+    margin: 16px 0 12px;
+
+    color: var(--ag-text);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.dashboard-welcome h1 em {
+    color: var(--ag-gold-light);
+    font-weight: 400;
+}
+
+.dashboard-welcome p {
+    max-width: 440px;
+    margin: 0;
+
+    color: #c0bbc8;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.welcome-art {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+
+    width: 310px;
+    height: 310px;
+
+    display: grid;
+    place-items: center;
+
+    transform: translateY(-50%);
+}
+
+.welcome-orbit {
+    position: absolute;
+    border: 1px solid rgba(217, 184, 121, 0.28);
+    border-radius: 50%;
+}
+
+.welcome-orbit-one {
+    width: 95%;
+    height: 95%;
+    border-style: dashed;
+}
+
+.welcome-orbit-two {
+    width: 72%;
+    height: 72%;
+}
+
+.welcome-orbit-three {
+    width: 48%;
+    height: 48%;
+}
+
+.welcome-om {
+    color: var(--ag-gold-light);
+    font-size: 76px;
+    text-shadow: 0 0 45px rgba(217, 184, 121, 0.4);
+}
+
+.welcome-star {
+    position: absolute;
+    color: var(--ag-gold-light);
+}
+
+.welcome-star-one {
+    top: 17%;
+    right: 18%;
+}
+
+.welcome-star-two {
+    bottom: 25%;
+    left: 15%;
+    font-size: 20px;
+}
+
+.welcome-star-three {
+    right: 12%;
+    bottom: 29%;
+    font-size: 25px;
+}
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 23px 0;
+}
+
+.stat-card {
+    min-width: 0;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 22px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #171b2b, #101421);
+
+    transition: transform var(--ag-transition), border-color var(--ag-transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(217, 184, 121, 0.4);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(217, 184, 121, 0.24);
+    border-radius: 11px;
+
+    background: rgba(217, 184, 121, 0.07);
+    color: var(--ag-gold);
+    font-size: 22px;
+}
+
+.stat-card > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-label {
+    color: var(--ag-muted);
+    font-size: 10px;
+    letter-spacing: 1.1px;
+}
+
+.stat-card strong {
+    color: var(--ag-text);
+    font-size: 17px;
+    font-weight: 550;
+}
+
+.stat-subtitle {
+    color: var(--ag-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   PANELS AND HEADINGS
+========================================================= */
+
+.dashboard-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: start;
+    gap: 21px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    padding: 27px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: var(--ag-radius);
+
+    background: linear-gradient(145deg, #151a29, #101421);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.panel-heading h2 {
+    margin: 10px 0 7px;
+
+    color: var(--ag-text);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+}
+
+.panel-heading p {
+    margin: 0;
+    color: var(--ag-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.panel-heading-icon {
+    color: var(--ag-gold);
+    font-size: 27px;
+}
+
+/* =========================================================
+   BIRTH PROFILE FORM
+========================================================= */
+
+.birth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    margin-top: 27px;
+}
+
+.birth-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    color: #ded8e2;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.birth-form input,
+.birth-form select {
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+    padding: 0 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+
+    outline: none;
+    background: #0b0f1a;
+    color: var(--ag-text);
+
+    font-size: 13px;
+    color-scheme: dark;
+
+    transition: border-color var(--ag-transition), box-shadow var(--ag-transition);
+}
+
+.birth-form input::placeholder {
+    color: #777484;
+}
+
+.birth-form input:hover,
+.birth-form select:hover {
+    border-color: rgba(217, 184, 121, 0.38);
+}
+
+.birth-form input:focus,
+.birth-form select:focus {
+    border-color: var(--ag-gold);
+    box-shadow: 0 0 0 3px rgba(217, 184, 121, 0.1);
+}
+
+.birth-form input:focus-visible,
+.birth-form select:focus-visible {
+    outline: 1px solid rgba(217, 184, 121, 0.4);
+    outline-offset: 2px;
+}
+
+.birth-form input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field-hint {
+    color: var(--ag-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.optional-label {
+    color: var(--ag-muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.birth-form .birth-time-toggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--ag-text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.birth-time-toggle input {
+    appearance: auto;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    accent-color: var(--ag-gold);
+    cursor: pointer;
+}
+
+.birth-form input[type="date"],
+.birth-form input[type="time"] {
+    cursor: pointer;
+}
+
+.birth-form input[type="date"]::-webkit-calendar-picker-indicator,
+.birth-form input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.85;
+    filter: invert(83%) sepia(28%) saturate(480%) hue-rotate(350deg);
+}
+
+/* =========================================================
+   GENERATE BUTTON
+========================================================= */
+
+.generate-button {
+    min-height: 52px;
+    padding: 0 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border: 1px solid #dfc18a;
+    border-radius: 9px;
+
+    background: linear-gradient(110deg, #f0d8a5, #c6a46a);
+    color: #17141a;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 7px 22px rgba(198, 164, 106, 0.13);
+    transition: transform var(--ag-transition), box-shadow var(--ag-transition);
+}
+
+.generate-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(198, 164, 106, 0.24);
+}
+
+.generate-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.generate-button span {
+    font-size: 18px;
+}
+
+/* =========================================================
+   FORM MESSAGES
+========================================================= */
+
+.form-message {
+    margin: -4px 0 0;
+    padding: 13px 14px;
+
+    border: 1px solid rgba(217, 184, 121, 0.2);
+    border-radius: 9px;
+
+    background: rgba(217, 184, 121, 0.06);
+    color: var(--ag-gold-light);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.form-message[data-type="error"] {
+    border-color: rgba(220, 100, 100, 0.3);
+    background: rgba(180, 65, 65, 0.08);
+    color: #efaaaa;
+}
+
+.form-message[data-type="success"] {
+    border-color: rgba(100, 180, 130, 0.3);
+    background: rgba(70, 150, 100, 0.08);
+    color: var(--ag-success);
+}
+
+.form-footnote {
+    margin: 0;
+    color: var(--ag-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.form-footnote span {
+    margin-right: 5px;
+    color: var(--ag-gold);
+}
+
+/* =========================================================
+   TIMEZONE SEARCH DROPDOWN
+========================================================= */
+
+.timezone-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.timezone-field > label {
+    color: var(--ag-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.timezone-combobox {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.timezone-combobox input {
+    width: 100%;
+    height: 49px;
+    padding: 0 46px 0 43px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 9px;
+
+    background: var(--ag-panel-light);
+    color: var(--ag-text);
+
+    font-size: 13px;
+    outline: none;
+}
+
+.timezone-combobox input:focus {
+    border-color: var(--ag-gold);
+    box-shadow: 0 0 0 3px rgba(217, 184, 121, 0.1);
+}
+
+.timezone-combobox input::placeholder {
+    color: var(--ag-muted);
+}
+
+.timezone-icon {
+    position: absolute;
+    left: 15px;
+    z-index: 1;
+
+    color: var(--ag-gold);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.timezone-chevron {
+    position: absolute;
+    right: 16px;
+
+    color: var(--ag-gold);
+    font-size: 19px;
+    pointer-events: none;
+}
+
+.timezone-options {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 6px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+
+    background: #171b2b;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.timezone-option {
+    width: 100%;
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--ag-text);
+
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: background var(--ag-transition), color var(--ag-transition);
+}
+
+.timezone-option:hover,
+.timezone-option.selected {
+    background: rgba(217, 184, 121, 0.12);
+    color: var(--ag-gold-light);
+}
+
+.timezone-option > span:last-child {
+    color: var(--ag-gold);
+}
+
+.timezone-empty {
+    margin: 0;
+    padding: 14px;
+    color: var(--ag-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.timezone-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.timezone-options::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(217, 184, 121, 0.4);
+}
+
+.date-field-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.date-field-label span {
+    color: var(--ag-gold);
+}
+
+.date-field input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.date-field input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(78%) sepia(20%) saturate(550%) hue-rotate(355deg);
+}
+
+/* =========================================================
+   KUNDLI PREVIEW
+========================================================= */
+
+.kundli-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    margin-top: 24px;
+    padding: 22px;
+    overflow: hidden;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 13px;
+
+    background:
+            radial-gradient(circle at center, rgba(217, 184, 121, 0.09), transparent 65%),
+            #0b0f1a;
+}
+
+.kundli-watermark {
+    position: absolute;
+    color: rgba(217, 184, 121, 0.045);
+    font-size: 140px;
+    pointer-events: none;
+}
+
+.kundli-grid {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+    border: 1px solid rgba(217, 184, 121, 0.6);
+}
+
+.kundli-cell {
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(217, 184, 121, 0.32);
+    color: #a18e70;
+    font-size: 11px;
+}
+
+.kundli-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background: rgba(217, 184, 121, 0.045);
+}
+
+.kundli-center span {
+    color: var(--ag-gold);
+    font-size: 22px;
+}
+
+.kundli-center strong {
+    color: #d8c7a7;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.kundli-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid var(--ag-border-light);
+    border-radius: 9px;
+}
+
+.kundli-note > span {
+    color: var(--ag-gold);
+    font-size: 16px;
+}
+
+.kundli-note p {
+    margin: 0;
+    color: var(--ag-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   NORTH INDIAN KUNDLI SVG
+========================================================= */
+
+.north-indian-kundli {
+    width: 100%;
+    max-width: 490px;
+    margin: 25px auto;
+    padding: 17px;
+
+    border: 1px solid rgba(217, 184, 121, 0.35);
+    border-radius: 17px;
+
+    background: linear-gradient(145deg, #191c2b, #101421);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.25);
+}
+
+.kundli-chart-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 12px;
+    color: var(--ag-gold-light);
+    text-align: center;
+}
+
+.kundli-chart-heading > span {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.kundli-chart-heading div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.kundli-chart-heading strong {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.kundli-chart-heading small {
+    color: var(--ag-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.north-indian-kundli svg,
+.kundli-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.kundli-border {
+    fill: #f5e7c5;
+    stroke: #a87936;
+    stroke-width: 3;
+}
+
+.kundli-lines {
+    fill: none;
+    stroke: #a87936;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.kundli-house-number {
+    fill: #a87936;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.kundli-sign-name {
+    fill: #654a2b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.kundli-lagna {
+    fill: #a33c28;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.kundli-planet {
+    fill: #25202a;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.kundli-center-background {
+    fill: #f5e7c5;
+    stroke: #a87936;
+    stroke-width: 0.8;
+}
+
+.kundli-center-title {
+    fill: #95672e;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.kundli-center-subtitle {
+    fill: #95672e;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.kundli-planet-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 15px;
+
+    padding: 15px 4px 3px;
+
+    color: var(--ag-muted);
+    font-size: 11px;
+}
+
+.kundli-planet-legend span {
+    white-space: nowrap;
+}
+
+.kundli-planet-legend strong {
+    color: var(--ag-gold-light);
+    font-weight: 800;
+}
+
+/* =========================================================
+   PLANETARY PLACEMENT CARDS
+   Supports the redesigned card-based planetary layout.
+========================================================= */
+
+.planetary-section,
+.planetary-positions-section {
+    margin-top: 24px;
+}
+
+.planetary-grid,
+.planetary-cards,
+.planet-cards-grid,
+.planet-placements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 19px;
+}
+
+.planet-card,
+.planetary-card,
+.planet-placement-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+
+    padding: 18px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #191e2e, #111625);
+
+    transition: transform var(--ag-transition), border-color var(--ag-transition), background var(--ag-transition);
+}
+
+.planet-card::before,
+.planetary-card::before,
+.planet-placement-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: linear-gradient(to bottom, var(--ag-gold), transparent);
+    opacity: 0.75;
+}
+
+.planet-card:hover,
+.planetary-card:hover,
+.planet-placement-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(217, 184, 121, 0.42);
+    background: linear-gradient(145deg, #1d2335, #141a29);
+}
+
+.planet-card-header,
+.planetary-card-header,
+.planet-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.planet-symbol,
+.planet-glyph,
+.planet-icon {
+    flex-shrink: 0;
+
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(217, 184, 121, 0.27);
+    border-radius: 10px;
+
+    background: rgba(217, 184, 121, 0.08);
+    color: var(--ag-gold-light);
+    font-size: 20px;
+}
+
+.planet-name,
+.planet-card h3,
+.planetary-card h3 {
+    margin: 0;
+    color: var(--ag-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.planet-subtitle {
+    margin-top: 4px;
+    color: var(--ag-muted);
+    font-size: 10px;
+}
+
+.planet-sign,
+.planet-zodiac,
+.planet-card-sign {
+    margin: 5px 0 9px;
+
+    color: var(--ag-gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.planet-degree,
+.planet-position-degree {
+    color: var(--ag-text-secondary);
+    font-size: 12px;
+}
+
+.planet-house,
+.planet-house-label {
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 12px;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(217, 184, 121, 0.2);
+    border-radius: 20px;
+
+    background: rgba(217, 184, 121, 0.07);
+    color: var(--ag-gold-light);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.planet-meaning,
+.planet-description,
+.planet-card-description {
+    margin: 12px 0 0;
+    color: #aaa6b4;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.planet-card details,
+.planetary-card details,
+.planet-placement-card details {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--ag-border-light);
+}
+
+.planet-card summary,
+.planetary-card summary,
+.planet-placement-card summary {
+    color: var(--ag-gold);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.planet-card details p,
+.planetary-card details p,
+.planet-placement-card details p {
+    color: var(--ag-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   NAKSHATRA PROFILE
+========================================================= */
+
+.nakshatra-card,
+.nakshatra-profile,
+.nakshatra-panel {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 20px;
+    padding: 23px;
+
+    border: 1px solid rgba(217, 184, 121, 0.27);
+    border-radius: 14px;
+
+    background:
+            radial-gradient(ellipse at 100% 0%, rgba(107, 76, 135, 0.2), transparent 55%),
+            linear-gradient(130deg, #1b2032, #111625);
+}
+
+.nakshatra-card::after,
+.nakshatra-profile::after,
+.nakshatra-panel::after {
+    content: "✦";
+    position: absolute;
+    top: 13px;
+    right: 19px;
+
+    color: rgba(217, 184, 121, 0.18);
+    font-size: 48px;
+    pointer-events: none;
+}
+
+.nakshatra-card h3,
+.nakshatra-profile h3,
+.nakshatra-panel h3 {
+    margin: 9px 0;
+    color: var(--ag-gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.nakshatra-name {
+    color: var(--ag-gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+}
+
+.nakshatra-description,
+.nakshatra-card p,
+.nakshatra-profile p {
+    color: var(--ag-text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.nakshatra-details,
+.nakshatra-meta,
+.nakshatra-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.nakshatra-detail,
+.nakshatra-meta-item {
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid var(--ag-border-light);
+    border-radius: 9px;
+
+    background: rgba(9, 12, 22, 0.4);
+}
+
+.nakshatra-detail span,
+.nakshatra-meta-item span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--ag-muted);
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.nakshatra-detail strong,
+.nakshatra-meta-item strong {
+    color: var(--ag-gold-light);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   INTERPRETATIONS / PREDICTIONS
+========================================================= */
+
+.interpretations-section {
+    margin-top: 26px;
+}
+
+.interpretation-summary,
+.insight-summary-grid,
+.interpretation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.interpretation-summary-card,
+.insight-stat,
+.interpretation-stat {
+    min-width: 0;
+    padding: 16px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 11px;
+
+    background: linear-gradient(145deg, #191e2d, #111625);
+}
+
+.interpretation-summary-card span,
+.insight-stat span,
+.interpretation-stat span {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--ag-muted);
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.interpretation-summary-card strong,
+.insight-stat strong,
+.interpretation-stat strong {
+    color: var(--ag-gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.interpretation-grid,
+.interpretations-grid,
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.interpretation-card,
+.insight-card {
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #191e2e, #111625);
+
+    transition: border-color var(--ag-transition), transform var(--ag-transition);
+}
+
+.interpretation-card:hover,
+.insight-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 184, 121, 0.4);
+}
+
+.interpretation-category,
+.insight-category {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 10px;
+    padding: 5px 9px;
+
+    border: 1px solid rgba(217, 184, 121, 0.2);
+    border-radius: 20px;
+
+    background: rgba(217, 184, 121, 0.07);
+    color: var(--ag-gold);
+
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.interpretation-card h3,
+.interpretation-card h4,
+.insight-card h3,
+.insight-card h4 {
+    margin: 5px 0 12px;
+
+    color: var(--ag-text);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.interpretation-description,
+.interpretation-card p,
+.insight-card p {
+    color: #b9b4c0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.interpretation-meta,
+.insight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.interpretation-meta span,
+.insight-meta span {
+    padding: 5px 8px;
+
+    border: 1px solid var(--ag-border-light);
+    border-radius: 6px;
+
+    color: var(--ag-muted);
+    font-size: 9px;
+}
+
+.interpretation-card details,
+.insight-card details {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--ag-border-light);
+}
+
+.interpretation-card summary,
+.insight-card summary {
+    color: var(--ag-gold);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* Disclaimer / informational notes */
+
+.astrology-disclaimer,
+.interpretation-disclaimer,
+.chart-disclaimer {
+    margin-top: 18px;
+    padding: 13px 15px;
+
+    border: 1px solid var(--ag-border-light);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.018);
+    color: var(--ag-muted);
+
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   PLANETARY TABLE — FALLBACK / TECHNICAL VIEW
+========================================================= */
+
+.planetary-table-wrapper {
+    width: 100%;
+    margin-top: 18px;
+    overflow-x: auto;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 10px;
+
+    background: #0d101b;
+}
+
+.planetary-table {
+    width: 100%;
+    min-width: 430px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.planetary-table th {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid rgba(217, 184, 121, 0.3);
+
+    background: rgba(217, 184, 121, 0.07);
+    color: var(--ag-gold);
+
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+}
+
+.planetary-table td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid var(--ag-border-light);
+    color: var(--ag-text-secondary);
+
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.planetary-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.planetary-table tbody tr:hover {
+    background: rgba(217, 184, 121, 0.045);
+}
+
+.planetary-table td:first-child {
+    color: #e5d4b4;
+    font-weight: 600;
+}
+
+.planetary-table td:nth-child(2) {
+    color: #d2c5a9;
+}
+
+.planetary-table td:last-child {
+    color: var(--ag-gold);
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 15px;
+
+    color: var(--ag-muted);
+    font-size: 10px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-legend i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ag-gold);
+}
+
+.chart-legend span:last-child i {
+    background: #8e82ae;
+}
+
+/* =========================================================
+   SAVED PROFILES
+========================================================= */
+
+.saved-profiles-panel {
+    margin-top: 24px;
+}
+
+.saved-profiles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 21px;
+}
+
+.saved-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding: 19px;
+
+    border: 1px solid var(--ag-border-light);
+    border-radius: 11px;
+
+    background: linear-gradient(110deg, #101421, #171c2b);
+
+    transition: border-color var(--ag-transition);
+}
+
+.saved-profile:hover {
+    border-color: rgba(217, 184, 121, 0.35);
+}
+
+.saved-profile > div:first-child {
+    min-width: 0;
+}
+
+.saved-profile strong {
+    color: #e5d4b4;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.saved-profile p {
+    margin: 6px 0 0;
+    color: var(--ag-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.saved-profile-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 9px;
+}
+
+.saved-profile-actions button {
+    min-height: 39px;
+    padding: 0 13px;
+
+    border: 1px solid rgba(217, 184, 121, 0.4);
+    border-radius: 7px;
+
+    background: rgba(217, 184, 121, 0.08);
+    color: var(--ag-gold-light);
+
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--ag-transition);
+}
+
+.saved-profile-actions button:hover {
+    border-color: var(--ag-gold);
+    background: rgba(217, 184, 121, 0.17);
+}
+
+.saved-profile-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.saved-profile-actions button:last-child {
+    border-color: rgba(210, 100, 100, 0.3);
+    background: rgba(180, 65, 65, 0.06);
+    color: var(--ag-danger);
+}
+
+.saved-profile-actions button:last-child:hover {
+    border-color: rgba(220, 110, 110, 0.6);
+    background: rgba(180, 65, 65, 0.15);
+}
+
+/* =========================================================
+   COMING SOON / AI ASTROLOGER
+========================================================= */
+
+.coming-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 23px;
+    padding: 29px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 15px;
+
+    background:
+            linear-gradient(90deg, rgba(17, 20, 34, 0.96), rgba(17, 20, 34, 0.82)),
+            url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1400")
+            center / cover,
+            #11131e;
+}
+
+.coming-section h2 {
+    margin: 10px 0;
+
+    color: var(--ag-text);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.coming-section p {
+    max-width: 540px;
+    margin: 0;
+
+    color: #aaa5b3;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.coming-sparkle {
+    flex-shrink: 0;
+    color: var(--ag-gold);
+    font-size: 39px;
+}
+
+/* AI chat preview selectors for future integration */
+
+.ai-astrologer-panel,
+.ai-chat-preview {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px;
+
+    border: 1px solid var(--ag-border);
+    border-radius: 15px;
+
+    background:
+            radial-gradient(ellipse at top right, rgba(104, 77, 138, 0.17), transparent 60%),
+            var(--ag-panel);
+}
+
+.ai-chat-preview h2,
+.ai-astrologer-panel h2 {
+    color: var(--ag-gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.ai-chat-preview p,
+.ai-astrologer-panel p {
+    color: var(--ag-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 27px 0 5px;
+
+    color: #777687;
+    font-size: 10px;
+}
+
+.dashboard-footer span:first-child {
+    color: var(--ag-gold);
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+    .dashboard-sidebar {
+        width: 210px;
+    }
+
+    .dashboard-main {
+        width: calc(100% - 210px);
+        margin-left: 210px;
+    }
+
+    .dashboard-content {
+        padding-right: 3%;
+        padding-left: 3%;
+    }
+
+    .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .kundli-grid {
+        max-width: 310px;
+    }
+
+    .dashboard-panel {
+        padding: 24px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .dashboard-sidebar {
+        position: static;
+        display: block;
+
+        width: 100%;
+        padding: 15px 17px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--ag-border);
+    }
+
+    .dashboard-brand {
+        padding: 0 0 13px;
+        font-size: 21px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-link {
+        display: inline-flex;
+        min-height: 37px;
+
+        gap: 7px;
+        margin: 3px 2px;
+        padding: 8px 9px;
+
+        border-radius: 7px;
+        font-size: 10px;
+    }
+
+    .sidebar-link > span {
+        width: auto;
+        font-size: 15px;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .dashboard-topbar {
+        height: 57px;
+        padding: 0 17px;
+    }
+
+    .breadcrumb,
+    .profile-chip {
+        font-size: 10px;
+    }
+
+    .profile-avatar {
+        width: 31px;
+        height: 31px;
+    }
+
+    .dashboard-content {
+        padding: 19px 14px 25px;
+    }
+
+    .dashboard-welcome {
+        min-height: 270px;
+        align-items: flex-start;
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 35px;
+    }
+
+    .dashboard-welcome p {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .welcome-art {
+        width: 180px;
+        height: 180px;
+
+        top: auto;
+        right: -40px;
+        bottom: -50px;
+
+        transform: none;
+        opacity: 0.4;
+    }
+
+    .welcome-om {
+        font-size: 44px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 16px 0;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card strong {
+        font-size: 15px;
+    }
+
+    .dashboard-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .dashboard-panel {
+        padding: 19px 15px;
+        border-radius: 12px;
+    }
+
+    .panel-heading h2 {
+        font-size: 22px;
+    }
+
+    .panel-heading p {
+        font-size: 11px;
+    }
+
+    .birth-form {
+        gap: 17px;
+        margin-top: 22px;
+    }
+
+    .birth-form label {
+        font-size: 12px;
+    }
+
+    .birth-form input,
+    .birth-form select {
+        height: 47px;
+        font-size: 13px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .generate-button {
+        min-height: 49px;
+        font-size: 12px;
+    }
+
+    .kundli-preview {
+        padding: 12px;
+    }
+
+    .north-indian-kundli {
+        max-width: 100%;
+        margin: 18px auto;
+        padding: 10px;
+    }
+
+    .kundli-sign-name {
+        font-size: 11px;
+    }
+
+    .kundli-planet {
+        font-size: 11px;
+    }
+
+    .kundli-planet-legend {
+        gap: 9px 12px;
+        font-size: 10px;
+    }
+
+    .planetary-grid,
+    .planetary-cards,
+    .planet-cards-grid,
+    .planet-placements-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .planet-card,
+    .planetary-card,
+    .planet-placement-card {
+        padding: 16px;
+    }
+
+    .planet-sign,
+    .planet-zodiac,
+    .planet-card-sign {
+        font-size: 19px;
+    }
+
+    .nakshatra-card,
+    .nakshatra-profile,
+    .nakshatra-panel {
+        padding: 19px 15px;
+    }
+
+    .nakshatra-details,
+    .nakshatra-meta,
+    .nakshatra-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .interpretation-summary,
+    .insight-summary-grid,
+    .interpretation-stats {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .interpretation-grid,
+    .interpretations-grid,
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interpretation-card,
+    .insight-card {
+        padding: 17px;
+    }
+
+    .saved-profile {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .saved-profile-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .saved-profile-actions button {
+        flex: 1;
+    }
+
+    .coming-section {
+        padding: 21px 17px;
+        border-radius: 12px;
+    }
+
+    .coming-section h2 {
+        font-size: 21px;
+    }
+
+    .coming-section p {
+        font-size: 11px;
+    }
+
+    .coming-sparkle {
+        font-size: 29px;
+    }
+
+    .dashboard-footer {
+        flex-wrap: wrap;
+        font-size: 9px;
+    }
+}
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 380px) {
+    .sidebar-link {
+        gap: 5px;
+        padding: 7px 6px;
+        font-size: 9px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 30px;
+    }
+
+    .dashboard-content {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .saved-profile-actions {
+        flex-direction: column;
+    }
+
+    .saved-profile-actions button {
+        width: 100%;
+    }
+
+    .coming-section {
+        align-items: flex-start;
+    }
+
+    .coming-sparkle {
+        font-size: 23px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY AND SCROLLBARS
+========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--ag-gold);
+    outline-offset: 3px;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 184, 121, 0.35) #0b0f19;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(217, 184, 121, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 184, 121, 0.6);
+}
+.ai-chat-message-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #c6a66b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.ai-chat-message p {
+    margin: 0;
+    color: var(--text-primary, #eee7dc);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-chat-thinking {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted, #aaa);
+    font-size: 13px;
+}
+
+.ai-chat-thinking-dots {
+    color: #c6a66b;
+    letter-spacing: 3px;
+}
+
+.ai-suggested-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.ai-suggested-questions button {
+    border: 1px solid rgba(190, 160, 105, 0.28);
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ai-suggested-questions button:hover:not(:disabled) {
+    border-color: #c6a66b;
+    background: rgba(190, 160, 105, 0.1);
+}
+
+.ai-suggested-questions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ai-chat-form {
+    padding: 14px;
+    border: 1px solid rgba(190, 160, 105, 0.3);
+    border-radius: 14px;
+    background: rgba(8, 14, 29, 0.35);
+}
+
+.ai-chat-input {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.6;
+}
+
+.ai-chat-input::placeholder {
+    color: #929bb0;
+}
+
+.ai-chat-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    color: #929bb0;
+    font-size: 11px;
+}
+
+.ai-chat-send {
+    width: auto;
+    margin: 0;
+}
+
+.ai-chat-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .ai-chat-message {
+        max-width: 96%;
+    }
+
+    .ai-chat-form-footer {
+        align-items: flex-end;
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V1
+   Global polish and premium visual identity
+========================================================= */
+
+:root {
+    --ag-bg: #080a13;
+    --ag-sidebar: #0b0e19;
+    --ag-panel: #111625;
+    --ag-panel-light: #171d2e;
+    --ag-panel-hover: #20263a;
+
+    --ag-gold: #dfbd7e;
+    --ag-gold-light: #f6e4bd;
+    --ag-gold-dark: #a9854c;
+
+    --ag-border: rgba(223, 189, 126, 0.19);
+    --ag-border-light: rgba(255, 255, 255, 0.08);
+
+    --ag-radius: 17px;
+    --ag-transition: 220ms ease;
+}
+
+body {
+    background:
+            radial-gradient(ellipse at 12% 8%, rgba(103, 76, 148, 0.09), transparent 34%),
+            radial-gradient(ellipse at 88% 35%, rgba(180, 137, 76, 0.055), transparent 35%),
+            #080a13;
+    letter-spacing: 0.01em;
+}
+
+.dashboard-layout {
+    background:
+            radial-gradient(ellipse at 75% 0%, rgba(105, 79, 151, 0.12), transparent 38%),
+            radial-gradient(ellipse at 20% 70%, rgba(172, 131, 73, 0.035), transparent 40%),
+            var(--ag-bg);
+}
+
+.dashboard-sidebar {
+    background:
+            radial-gradient(ellipse at 15% 0%, rgba(119, 89, 158, 0.15), transparent 45%),
+            linear-gradient(180deg, #0e1220, #090c16);
+    border-right-color: rgba(223, 189, 126, 0.2);
+}
+
+.dashboard-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.sidebar-link {
+    min-height: 49px;
+    border-radius: 11px;
+    transition:
+            background var(--ag-transition),
+            border-color var(--ag-transition),
+            color var(--ag-transition),
+            transform var(--ag-transition);
+}
+
+.sidebar-link:hover {
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(
+            105deg,
+            rgba(223, 189, 126, 0.16),
+            rgba(223, 189, 126, 0.035)
+    );
+    border-color: rgba(223, 189, 126, 0.25);
+}
+
+.dashboard-topbar {
+    background: rgba(9, 12, 21, 0.82);
+    border-bottom-color: rgba(223, 189, 126, 0.16);
+}
+
+.dashboard-welcome {
+    min-height: 300px;
+    border-color: rgba(223, 189, 126, 0.26);
+    background:
+            linear-gradient(90deg, rgba(9, 12, 24, 0.97), rgba(9, 12, 24, 0.68)),
+            url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600")
+            center 45% / cover,
+            #111625;
+    box-shadow:
+            0 25px 70px rgba(0, 0, 0, 0.28),
+            inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.dashboard-welcome h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(39px, 4.3vw, 58px);
+    line-height: 1.16;
+    letter-spacing: -1.4px;
+}
+
+.dashboard-eyebrow,
+.panel-kicker {
+    letter-spacing: 2.2px;
+}
+
+.dashboard-panel,
+.ai-astrologer-panel,
+.ai-chat-preview {
+    background:
+            radial-gradient(ellipse at top right, rgba(105, 79, 151, 0.075), transparent 55%),
+            linear-gradient(145deg, #161c2c, #101523);
+    border-color: rgba(223, 189, 126, 0.2);
+    box-shadow:
+            0 16px 45px rgba(0, 0, 0, 0.17),
+            inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.panel-heading h2,
+.coming-section h2,
+.interpretation-card h3,
+.insight-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.stat-card,
+.planet-card,
+.planetary-card,
+.planet-placement-card,
+.interpretation-card,
+.insight-card {
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.stat-card:hover,
+.planet-card:hover,
+.planetary-card:hover,
+.planet-placement-card:hover,
+.interpretation-card:hover,
+.insight-card:hover {
+    border-color: rgba(223, 189, 126, 0.48);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.generate-button {
+    background: linear-gradient(115deg, #f4dfb4, #d6b477 55%, #bd965b);
+    border-color: rgba(255, 232, 190, 0.65);
+    box-shadow:
+            0 8px 25px rgba(198, 164, 106, 0.17),
+            inset 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.generate-button:hover:not(:disabled) {
+    filter: brightness(1.07);
+}
+
+.birth-form input,
+.birth-form select,
+.timezone-combobox input {
+    background: rgba(7, 10, 19, 0.78);
+    border-color: rgba(255, 255, 255, 0.105);
+    border-radius: 10px;
+}
+
+.birth-form input:focus,
+.birth-form select:focus,
+.timezone-combobox input:focus {
+    border-color: var(--ag-gold);
+    box-shadow: 0 0 0 3px rgba(223, 189, 126, 0.11);
+}
+
+.north-indian-kundli {
+    background:
+            radial-gradient(circle at center, rgba(223, 189, 126, 0.09), transparent 65%),
+            linear-gradient(145deg, #191e2e, #101421);
+    border-color: rgba(223, 189, 126, 0.36);
+}
+
+.saved-profile {
+    background: linear-gradient(110deg, #121827, #191f30);
+    border-color: rgba(223, 189, 126, 0.14);
+}
+
+.coming-section {
+    border-color: rgba(223, 189, 126, 0.24);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+}
+
+.ai-chat-form {
+    background: rgba(7, 10, 19, 0.65);
+    border-color: rgba(223, 189, 126, 0.27);
+    transition: border-color var(--ag-transition), box-shadow var(--ag-transition);
+}
+
+.ai-chat-form:focus-within {
+    border-color: rgba(223, 189, 126, 0.62);
+    box-shadow: 0 0 0 3px rgba(223, 189, 126, 0.07);
+}
+
+.ai-suggested-questions button {
+    border-radius: 999px;
+    transition: all var(--ag-transition);
+}
+
+.ai-suggested-questions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    color: var(--ag-gold-light);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--ag-gold);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: rgba(223, 189, 126, 0.32);
+    color: #fff;
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V2
+   Dashboard hero, navigation and statistics
+========================================================= */
+
+/* Brand identity */
+
+.dashboard-brand {
+    position: relative;
+    padding-bottom: 39px;
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+
+.dashboard-brand > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(223, 189, 126, 0.35);
+    border-radius: 12px;
+    background: linear-gradient(
+            145deg,
+            rgba(223, 189, 126, 0.17),
+            rgba(223, 189, 126, 0.035)
+    );
+    box-shadow: 0 0 24px rgba(223, 189, 126, 0.08);
+}
+
+/* Navigation */
+
+.sidebar-label {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 2.1px;
+}
+
+.sidebar-link {
+    position: relative;
+    margin: 4px 0;
+    padding-left: 15px;
+    font-weight: 500;
+}
+
+.sidebar-link > span {
+    transition: transform var(--ag-transition);
+}
+
+.sidebar-link:hover > span,
+.sidebar-link.active > span {
+    transform: scale(1.12);
+}
+
+.sidebar-link.active {
+    color: #f4dfb4;
+    font-weight: 600;
+    box-shadow:
+            inset 3px 0 #dfbd7e,
+            0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Sidebar bottom quote */
+
+.sidebar-bottom {
+    padding-top: 23px;
+}
+
+.sidebar-orb {
+    background: radial-gradient(
+            circle,
+            rgba(223, 189, 126, 0.18),
+            rgba(223, 189, 126, 0.025)
+    );
+    box-shadow: 0 0 25px rgba(223, 189, 126, 0.08);
+}
+
+/* Topbar */
+
+.dashboard-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    height: 76px;
+    padding-right: 5%;
+    padding-left: 5%;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.profile-chip {
+    padding: 6px 11px 6px 7px;
+    border: 1px solid rgba(223, 189, 126, 0.13);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.profile-avatar {
+    background: linear-gradient(
+            145deg,
+            rgba(223, 189, 126, 0.2),
+            rgba(223, 189, 126, 0.055)
+    );
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Hero */
+
+.dashboard-welcome {
+    min-height: 320px;
+    padding: 48px;
+    border-radius: 21px;
+    isolation: isolate;
+}
+
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+            linear-gradient(110deg, transparent 35%, rgba(223, 189, 126, 0.035)),
+            radial-gradient(circle at 78% 50%, rgba(223, 189, 126, 0.1), transparent 35%);
+}
+
+.dashboard-welcome > div:first-child {
+    max-width: 590px;
+}
+
+.dashboard-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(223, 189, 126, 0.24);
+    border-radius: 30px;
+    background: rgba(223, 189, 126, 0.065);
+}
+
+.dashboard-welcome h1 {
+    margin-top: 20px;
+    font-size: clamp(42px, 4.5vw, 61px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    text-shadow: 0 5px 35px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-welcome h1 em {
+    background: linear-gradient(100deg, #fff0cc, #d9b879 75%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.dashboard-welcome p {
+    max-width: 470px;
+    color: #c8c2cf;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* Celestial illustration */
+
+.welcome-art {
+    right: 7%;
+    width: 330px;
+    height: 330px;
+    opacity: 0.92;
+}
+
+.welcome-orbit-one {
+    border-color: rgba(223, 189, 126, 0.32);
+    box-shadow: 0 0 35px rgba(223, 189, 126, 0.035);
+}
+
+.welcome-orbit-two {
+    border-color: rgba(223, 189, 126, 0.23);
+}
+
+.welcome-orbit-three {
+    border-color: rgba(223, 189, 126, 0.36);
+    background: radial-gradient(
+            circle,
+            rgba(223, 189, 126, 0.09),
+            transparent 70%
+    );
+}
+
+.welcome-om {
+    font-size: 84px;
+    text-shadow:
+            0 0 25px rgba(223, 189, 126, 0.4),
+            0 0 70px rgba(223, 189, 126, 0.17);
+}
+
+/* Statistics */
+
+.dashboard-stats {
+    gap: 19px;
+    margin-top: 25px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 112px;
+    padding: 23px;
+    border-radius: 15px;
+    background:
+            radial-gradient(circle at 100% 0%, rgba(223, 189, 126, 0.07), transparent 45%),
+            linear-gradient(145deg, #181e2e, #111625);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -23px;
+    bottom: -35px;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(223, 189, 126, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.stat-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+    background: linear-gradient(
+            145deg,
+            rgba(223, 189, 126, 0.15),
+            rgba(223, 189, 126, 0.035)
+    );
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.stat-label {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.stat-card strong {
+    font-size: 18px;
+    letter-spacing: -0.3px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 1150px) {
+    .welcome-art {
+        right: 2%;
+        width: 270px;
+        height: 270px;
+    }
+
+    .dashboard-welcome {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-topbar {
+        position: relative;
+        height: 57px;
+        padding: 0 17px;
+    }
+
+    .dashboard-welcome {
+        min-height: 280px;
+        padding: 25px 20px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 37px;
+        letter-spacing: -1px;
+    }
+
+    .welcome-art {
+        width: 190px;
+        height: 190px;
+        opacity: 0.35;
+    }
+
+    .welcome-om {
+        font-size: 48px;
+    }
+
+    .stat-card {
+        min-height: 90px;
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V3
+   Dashboard panels • Birth form • Inputs • Buttons
+========================================================= */
+
+/* Dashboard panel surfaces */
+.dashboard-columns {
+    gap: 24px;
+}
+
+.dashboard-panel {
+    position: relative;
+    overflow: hidden;
+    background:
+            linear-gradient(145deg, rgba(28, 33, 51, 0.96), rgba(15, 19, 32, 0.98));
+    border: 1px solid rgba(217, 184, 121, 0.13);
+    border-radius: 20px;
+    box-shadow:
+            0 16px 40px rgba(0, 0, 0, 0.20),
+            inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transition: border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dashboard-panel:hover {
+    border-color: rgba(217, 184, 121, 0.25);
+    box-shadow:
+            0 20px 45px rgba(0, 0, 0, 0.26),
+            0 0 24px rgba(217, 184, 121, 0.035);
+}
+
+.panel-heading {
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    color: #f3e8d2;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.panel-heading p {
+    color: #969caf;
+    line-height: 1.65;
+    font-size: 0.88rem;
+}
+
+/* Birth profile form */
+.birth-form {
+    gap: 17px;
+}
+
+.birth-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #c9c2b5;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+}
+
+.birth-form input,
+.birth-form select {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    color: #eee8dc;
+    background: rgba(8, 12, 23, 0.72);
+    border: 1px solid rgba(178, 185, 205, 0.15);
+    border-radius: 11px;
+    outline: none;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.birth-form input::placeholder {
+    color: #697187;
+}
+
+.birth-form input:hover,
+.birth-form select:hover {
+    border-color: rgba(217, 184, 121, 0.32);
+}
+
+.birth-form input:focus,
+.birth-form select:focus {
+    background: rgba(12, 17, 30, 0.95);
+    border-color: #c9a96e;
+    box-shadow: 0 0 0 3px rgba(217, 184, 121, 0.10);
+}
+
+.birth-form select option {
+    color: #eee8dc;
+    background: #121625;
+}
+
+.form-row {
+    gap: 15px;
+}
+
+/* Primary action */
+.generate-button {
+    position: relative;
+    min-height: 48px;
+    padding: 12px 22px;
+    color: #17130d;
+    background: linear-gradient(110deg, #c5a267, #ead4a5 52%, #c5a267);
+    border: 1px solid rgba(255, 231, 185, 0.4);
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    box-shadow: 0 7px 20px rgba(190, 151, 83, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.generate-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 11px 26px rgba(190, 151, 83, 0.25);
+}
+
+.generate-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.generate-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Saved profile action buttons */
+.saved-profile-actions button {
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.saved-profile-actions button:hover {
+    border-color: rgba(217, 184, 121, 0.5);
+    transform: translateY(-1px);
+}
+
+/* Consistent keyboard focus */
+.dashboard-panel button:focus-visible,
+.dashboard-panel input:focus-visible,
+.dashboard-panel select:focus-visible {
+    outline: 2px solid #d9b879;
+    outline-offset: 3px;
+}
+
+/* Responsive refinements */
+@media (max-width: 768px) {
+    .dashboard-columns {
+        gap: 17px;
+    }
+
+    .dashboard-panel {
+        border-radius: 16px;
+    }
+
+    .panel-heading {
+        margin-bottom: 17px;
+    }
+
+    .panel-heading h2 {
+        font-size: 1.2rem;
+    }
+
+    .birth-form {
+        gap: 14px;
+    }
+
+    .form-row {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .birth-form input,
+    .birth-form select {
+        min-height: 44px;
+    }
+
+    .generate-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V4
+   Kundli • Planetary cards • Nakshatra • Planetary table
+========================================================= */
+
+/* North Indian Kundli container */
+.north-indian-kundli {
+    position: relative;
+    background:
+            radial-gradient(ellipse at 50% 35%, rgba(217, 184, 121, 0.09), transparent 65%),
+            linear-gradient(145deg, #191e30, #0e1321 75%);
+    border-color: rgba(217, 184, 121, 0.32);
+    border-radius: 20px;
+    box-shadow:
+            0 18px 45px rgba(0, 0, 0, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.kundli-chart-heading {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(217, 184, 121, 0.12);
+}
+
+.kundli-chart-heading strong {
+    color: #f0d9aa;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1.8px;
+}
+
+.kundli-chart-heading small {
+    margin-top: 3px;
+    color: #969caf;
+    letter-spacing: 1.3px;
+}
+
+/* Preserve SVG geometry; refine its appearance */
+.kundli-border {
+    fill: #f0dfbd;
+    stroke: #b38a4c;
+    stroke-width: 2.5;
+}
+
+.kundli-lines {
+    stroke: #b38a4c;
+    stroke-opacity: 0.9;
+}
+
+.kundli-house-number {
+    fill: #9b7540;
+    font-weight: 600;
+}
+
+.kundli-sign-name {
+    fill: #77552f;
+    font-weight: 600;
+}
+
+.kundli-lagna {
+    fill: #a66c2d;
+    font-weight: 700;
+}
+
+.kundli-planet {
+    fill: #49331f;
+    font-weight: 700;
+}
+
+.kundli-center-background {
+    fill: rgba(190, 150, 87, 0.12);
+}
+
+.kundli-center-title {
+    fill: #77552f;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+}
+
+.kundli-center-subtitle {
+    fill: #8d704c;
+}
+
+/* Planetary cards */
+.planet-card,
+.planetary-card,
+.planet-placement-card {
+    border: 1px solid rgba(217, 184, 121, 0.16);
+    border-radius: 16px;
+    background:
+            radial-gradient(circle at 100% 0%, rgba(217, 184, 121, 0.055), transparent 48%),
+            linear-gradient(145deg, #1b2133, #111625);
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.14);
+}
+
+.planet-card:hover,
+.planetary-card:hover,
+.planet-placement-card:hover {
+    border-color: rgba(217, 184, 121, 0.42);
+    box-shadow:
+            0 14px 30px rgba(0, 0, 0, 0.22),
+            0 0 18px rgba(217, 184, 121, 0.045);
+}
+
+.planet-symbol,
+.planet-glyph,
+.planet-icon {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(217, 184, 121, 0.25);
+    border-radius: 12px;
+    background: rgba(217, 184, 121, 0.09);
+    color: #e5c78f;
+}
+
+.planet-name,
+.planet-card h3,
+.planetary-card h3 {
+    color: #f0dfbd;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+}
+
+.planet-subtitle {
+    color: #929bb0;
+}
+
+.planet-sign,
+.planet-zodiac,
+.planet-card-sign {
+    color: #e2c28c;
+    background: rgba(217, 184, 121, 0.09);
+    border-color: rgba(217, 184, 121, 0.18);
+    border-radius: 8px;
+}
+
+.planet-degree,
+.planet-position-degree {
+    color: #c5b18e;
+    font-variant-numeric: tabular-nums;
+}
+
+.planet-house,
+.planet-house-label {
+    color: #b5a17d;
+}
+
+.planet-meaning,
+.planet-description,
+.planet-card-description {
+    color: #a5adbf;
+    line-height: 1.75;
+}
+
+.planet-card summary,
+.planetary-card summary,
+.planet-placement-card summary {
+    color: #dfc18c;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.planet-card summary:hover,
+.planetary-card summary:hover,
+.planet-placement-card summary:hover {
+    color: #f3dfb5;
+}
+
+.planet-card details p,
+.planetary-card details p,
+.planet-placement-card details p {
+    color: #a5adbf;
+    line-height: 1.75;
+}
+
+/* Nakshatra profile */
+.nakshatra-card,
+.nakshatra-profile,
+.nakshatra-panel {
+    border: 1px solid rgba(217, 184, 121, 0.24);
+    border-radius: 18px;
+    background:
+            radial-gradient(ellipse at 100% 0%, rgba(123, 93, 157, 0.16), transparent 52%),
+            linear-gradient(135deg, #1b2134, #111625);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.17);
+}
+
+.nakshatra-card h3,
+.nakshatra-profile h3,
+.nakshatra-panel h3,
+.nakshatra-name {
+    color: #f0d9aa;
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.nakshatra-description,
+.nakshatra-card p,
+.nakshatra-profile p {
+    color: #aab1c1;
+}
+
+.nakshatra-detail,
+.nakshatra-meta-item {
+    padding: 12px;
+    border: 1px solid rgba(217, 184, 121, 0.12);
+    border-radius: 11px;
+    background: rgba(8, 12, 23, 0.3);
+}
+
+.nakshatra-detail span,
+.nakshatra-meta-item span {
+    color: #929bb0;
+}
+
+.nakshatra-detail strong,
+.nakshatra-meta-item strong {
+    color: #e4c58f;
+}
+
+/* Planetary technical table */
+.planetary-table-wrapper {
+    border: 1px solid rgba(217, 184, 121, 0.17);
+    border-radius: 14px;
+    background: #101625;
+}
+
+.planetary-table th {
+    background: rgba(217, 184, 121, 0.09);
+    color: #e4c58f;
+}
+
+.planetary-table td {
+    color: #b4bbca;
+}
+
+.planetary-table tbody tr:hover {
+    background: rgba(217, 184, 121, 0.065);
+}
+
+/* Chart disclaimer */
+.chart-disclaimer {
+    color: #858fa5;
+    border-color: rgba(217, 184, 121, 0.12);
+    line-height: 1.7;
+}
+
+/* Mobile chart refinements */
+@media (max-width: 600px) {
+    .north-indian-kundli {
+        padding: 11px;
+        border-radius: 15px;
+    }
+
+    .planetary-grid,
+    .planetary-cards,
+    .planet-cards-grid,
+    .planet-placements-grid {
+        gap: 10px;
+    }
+
+    .planet-card,
+    .planetary-card,
+    .planet-placement-card {
+        padding: 13px;
+    }
+
+    .nakshatra-card,
+    .nakshatra-profile,
+    .nakshatra-panel {
+        padding: 17px;
+    }
+
+    .nakshatra-details,
+    .nakshatra-meta,
+    .nakshatra-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V5
+   AI Astrologer • Conversation History • Chat Interface
+========================================================= */
+
+/* Main AI section */
+.ai-astrologer-content {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(217, 184, 121, 0.17);
+    border-radius: 22px;
+    background:
+            radial-gradient(ellipse at 0% 0%, rgba(120, 89, 158, 0.12), transparent 42%),
+            linear-gradient(145deg, #171d2e, #0e1321);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.ai-astrologer-icon {
+    display: grid;
+    place-items: center;
+    color: #e6c58e;
+    background: rgba(217, 184, 121, 0.09);
+    border: 1px solid rgba(217, 184, 121, 0.24);
+    border-radius: 17px;
+    box-shadow: 0 0 25px rgba(217, 184, 121, 0.07);
+}
+
+.ai-chat-main h2 {
+    color: #f0dfbd;
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.025em;
+}
+
+.ai-chat-main > p {
+    color: #9ca6ba;
+    line-height: 1.75;
+}
+
+.ai-chat-main .panel-kicker {
+    color: #d5b77e;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* Conversation history */
+.ai-conversation-history {
+    margin: 22px 0;
+    padding: 17px;
+    border: 1px solid rgba(217, 184, 121, 0.13);
+    border-radius: 15px;
+    background: rgba(7, 11, 21, 0.44);
+}
+
+.ai-conversation-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.ai-conversation-history-header h3 {
+    margin: 0;
+    color: #e6d4b2;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.ai-conversation-history-header span {
+    color: #9d8a68;
+    font-size: 0.76rem;
+}
+
+.ai-conversation-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 7px;
+    padding: 12px 14px;
+    color: #aeb6c7;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.018);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ai-conversation-item:hover {
+    color: #ead5ae;
+    background: rgba(217, 184, 121, 0.055);
+    border-color: rgba(217, 184, 121, 0.16);
+}
+
+.ai-conversation-item.active {
+    color: #f0d9aa;
+    background: rgba(217, 184, 121, 0.09);
+    border-color: rgba(217, 184, 121, 0.35);
+    box-shadow: inset 3px 0 0 #c9a66d;
+}
+
+/* Chat message area */
+.ai-chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-height: 230px;
+    max-height: 560px;
+    overflow-y: auto;
+    padding: 22px;
+    background: rgba(6, 10, 19, 0.34);
+    border: 1px solid rgba(217, 184, 121, 0.10);
+    border-radius: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 184, 121, 0.35) transparent;
+}
+
+.ai-chat-message {
+    max-width: 86%;
+    padding: 15px 17px;
+    border-radius: 15px;
+    line-height: 1.75;
+    animation: astroMessageAppear 0.25s ease both;
+}
+
+@keyframes astroMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-chat-message-user {
+    align-self: flex-end;
+    color: #f1e5d0;
+    background: linear-gradient(140deg, #393246, #29283a);
+    border: 1px solid rgba(217, 184, 121, 0.19);
+    border-bottom-right-radius: 5px;
+}
+
+.ai-chat-message-assistant {
+    align-self: flex-start;
+    color: #d1d6e1;
+    background: linear-gradient(140deg, #1b2638, #171f30);
+    border: 1px solid rgba(132, 157, 192, 0.16);
+    border-bottom-left-radius: 5px;
+}
+
+.ai-chat-message-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #d8b879;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.ai-chat-message p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.ai-chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    text-align: center;
+    color: #9ca6ba;
+}
+
+.ai-chat-empty > span {
+    margin-bottom: 12px;
+    color: #d9b879;
+    font-size: 2rem;
+}
+
+.ai-chat-empty strong {
+    color: #e7d7ba;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+}
+
+.ai-chat-empty p {
+    max-width: 320px;
+    color: #929bb0;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* Thinking indicator */
+.ai-chat-thinking {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    padding: 12px 16px;
+    color: #aeb6c7;
+    background: rgba(217, 184, 121, 0.055);
+    border: 1px solid rgba(217, 184, 121, 0.15);
+    border-radius: 12px;
+    font-size: 0.83rem;
+}
+
+.ai-chat-thinking-dots {
+    color: #e1bd7f;
+    letter-spacing: 4px;
+    animation: astroThinking 1.5s ease-in-out infinite;
+}
+
+@keyframes astroThinking {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* Suggested prompts */
+.ai-suggested-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.ai-suggested-questions button {
+    padding: 9px 13px;
+    color: #c9b48e;
+    background: rgba(217, 184, 121, 0.055);
+    border: 1px solid rgba(217, 184, 121, 0.18);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    transition: all 0.2s ease;
+}
+
+.ai-suggested-questions button:hover {
+    color: #f3dfb5;
+    background: rgba(217, 184, 121, 0.12);
+    border-color: rgba(217, 184, 121, 0.42);
+    transform: translateY(-1px);
+}
+
+/* Chat input */
+.ai-chat-form {
+    padding: 15px;
+    background: rgba(7, 11, 21, 0.52);
+    border: 1px solid rgba(217, 184, 121, 0.17);
+    border-radius: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-chat-form:focus-within {
+    border-color: rgba(217, 184, 121, 0.42);
+    box-shadow: 0 0 0 3px rgba(217, 184, 121, 0.055);
+}
+
+.ai-chat-input {
+    display: block;
+    width: 100%;
+    min-height: 82px;
+    resize: vertical;
+    box-sizing: border-box;
+    padding: 12px;
+    color: #eee8dc;
+    background: transparent;
+    border: none;
+    outline: none;
+    font: inherit;
+    line-height: 1.65;
+}
+
+.ai-chat-input::placeholder {
+    color: #707b91;
+}
+
+.ai-chat-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(217, 184, 121, 0.10);
+}
+
+.ai-chat-form-footer > span {
+    color: #788399;
+    font-size: 0.73rem;
+}
+
+.ai-chat-send {
+    min-width: 135px;
+}
+
+/* Responsive chat */
+@media (max-width: 600px) {
+    .ai-astrologer-content {
+        border-radius: 16px;
+    }
+
+    .ai-conversation-history {
+        padding: 12px;
+    }
+
+    .ai-chat-messages {
+        min-height: 190px;
+        max-height: 460px;
+        padding: 13px;
+    }
+
+    .ai-chat-message {
+        max-width: 94%;
+        padding: 12px 13px;
+        font-size: 0.88rem;
+    }
+
+    .ai-suggested-questions {
+        gap: 7px;
+    }
+
+    .ai-suggested-questions button {
+        font-size: 0.72rem;
+    }
+
+    .ai-chat-send {
+        min-width: 110px;
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V6
+   Interpretations • Predictions • Saved Profiles • Footer
+========================================================= */
+
+/* ---------- Interpretations section ---------- */
+
+.interpretations-section {
+    color: #e8e2d5;
+}
+
+.interpretation-summary,
+.interpretation-stats {
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.interpretation-summary-card,
+.interpretation-stat {
+    background: linear-gradient(145deg, #171c2c, #101522);
+    border: 1px solid rgba(217, 184, 121, 0.16);
+    border-radius: 16px;
+    padding: 19px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.interpretation-summary-card:hover,
+.interpretation-stat:hover {
+    border-color: rgba(217, 184, 121, 0.38);
+    transform: translateY(-2px);
+}
+
+.interpretation-summary-card span,
+.interpretation-stat span {
+    color: #a5a8b7;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.interpretation-summary-card strong,
+.interpretation-stat strong {
+    display: block;
+    color: #e7c98e;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    margin-top: 9px;
+}
+
+/* ---------- Interpretation cards ---------- */
+
+.interpretation-grid,
+.interpretations-grid {
+    gap: 18px;
+}
+
+.interpretation-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, #171c2c 0%, #101522 100%);
+    border: 1px solid rgba(217, 184, 121, 0.15);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    transition: transform 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.interpretation-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(217, 184, 121, 0.5),
+            transparent
+    );
+}
+
+.interpretation-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(217, 184, 121, 0.36);
+    box-shadow: 0 15px 34px rgba(0, 0, 0, 0.25);
+}
+
+.interpretation-category {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(217, 184, 121, 0.1);
+    border: 1px solid rgba(217, 184, 121, 0.2);
+    color: #e4c58b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.interpretation-card h3,
+.interpretation-card h4 {
+    color: #f0dfbd;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.interpretation-description,
+.interpretation-card p {
+    color: #b8bdcb;
+    line-height: 1.75;
+    font-size: 0.9rem;
+}
+
+.interpretation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.interpretation-meta span {
+    color: #aeb3c2;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 5px 9px;
+}
+
+/* Expandable interpretation details */
+
+.interpretation-card details {
+    margin-top: 16px;
+    border-top: 1px solid rgba(217, 184, 121, 0.13);
+    padding-top: 12px;
+}
+
+.interpretation-card summary {
+    color: #dfc18b;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.interpretation-card summary:hover {
+    color: #f5dfb2;
+}
+
+/* ---------- Saved profiles ---------- */
+
+.saved-profiles-panel {
+    background: linear-gradient(150deg, #151a29, #101522);
+    border: 1px solid rgba(217, 184, 121, 0.16);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.saved-profiles-list {
+    gap: 12px;
+}
+
+.saved-profile {
+    position: relative;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(217, 184, 121, 0.13);
+    border-radius: 14px;
+    padding: 16px;
+    transition: background 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.saved-profile:hover {
+    background: rgba(217, 184, 121, 0.055);
+    border-color: rgba(217, 184, 121, 0.35);
+    transform: translateY(-2px);
+}
+
+.saved-profile > div:first-child {
+    min-width: 0;
+}
+
+.saved-profile strong {
+    color: #ead6ad;
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+.saved-profile p {
+    color: #9fa6b7;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.saved-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.saved-profile-actions button {
+    border: 1px solid rgba(217, 184, 121, 0.24);
+    border-radius: 9px;
+    background: rgba(217, 184, 121, 0.07);
+    color: #e1c48f;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.saved-profile-actions button:hover {
+    background: rgba(217, 184, 121, 0.16);
+    border-color: rgba(217, 184, 121, 0.5);
+    color: #f5dfb2;
+}
+
+.saved-profile-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.saved-profile-actions button:last-child {
+    border-color: rgba(224, 112, 112, 0.24);
+    color: #e4a0a0;
+    background: rgba(224, 112, 112, 0.055);
+}
+
+.saved-profile-actions button:last-child:hover {
+    background: rgba(224, 112, 112, 0.13);
+    border-color: rgba(224, 112, 112, 0.45);
+}
+
+/* ---------- Disclaimers and informational notes ---------- */
+
+.astrology-disclaimer,
+.interpretation-disclaimer,
+.chart-disclaimer {
+    background: rgba(217, 184, 121, 0.045);
+    border: 1px solid rgba(217, 184, 121, 0.15);
+    border-left: 3px solid rgba(217, 184, 121, 0.65);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: #aeb3c1;
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+/* ---------- Dashboard footer ---------- */
+
+.dashboard-footer {
+    border-top: 1px solid rgba(217, 184, 121, 0.12);
+    padding-top: 20px;
+    margin-top: 36px;
+    color: #777f92;
+    font-size: 0.77rem;
+}
+
+.dashboard-footer span:first-child {
+    color: #c5a976;
+}
+
+/* ---------- Responsive refinements ---------- */
+
+@media (max-width: 768px) {
+    .interpretation-summary,
+    .interpretation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .interpretation-grid,
+    .interpretations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interpretation-card {
+        padding: 18px;
+    }
+
+    .saved-profile {
+        padding: 14px;
+    }
+
+    .saved-profile-actions {
+        gap: 7px;
+    }
+
+    .dashboard-footer {
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .interpretation-summary,
+    .interpretation-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .interpretation-summary-card,
+    .interpretation-stat {
+        padding: 15px;
+    }
+
+    .saved-profile-actions button {
+        padding: 7px 9px;
+        font-size: 0.74rem;
+    }
+}
+
+/* =========================================================
+   ASTROGUIDE — VISUAL UPGRADE V7
+   Feedback states • Empty states • Final polish
+========================================================= */
+
+/* Form feedback */
+.form-message {
+    border-radius: 11px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    animation: ag-feedback-enter 0.25s ease-out;
+}
+
+.form-message[data-type="error"] {
+    border-color: rgba(235, 112, 112, 0.35);
+    background: linear-gradient(
+            110deg,
+            rgba(180, 65, 65, 0.12),
+            rgba(180, 65, 65, 0.045)
+    );
+    color: #f0b0b0;
+}
+
+.form-message[data-type="success"] {
+    border-color: rgba(120, 195, 145, 0.32);
+    background: linear-gradient(
+            110deg,
+            rgba(70, 150, 100, 0.12),
+            rgba(70, 150, 100, 0.04)
+    );
+    color: #b9e2c5;
+}
+
+/* Timezone empty state */
+.timezone-empty {
+    border: 1px dashed rgba(217, 184, 121, 0.2);
+    border-radius: 10px;
+    background: rgba(217, 184, 121, 0.035);
+    text-align: center;
+}
+
+/* AI chat empty state */
+.ai-chat-empty {
+    min-height: 250px;
+    padding: 28px 18px;
+    border: 1px dashed rgba(217, 184, 121, 0.17);
+    border-radius: 16px;
+    background: radial-gradient(
+            ellipse at center,
+            rgba(217, 184, 121, 0.055),
+            transparent 72%
+    );
+}
+
+.ai-chat-empty > span {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(217, 184, 121, 0.24);
+    border-radius: 50%;
+    background: rgba(217, 184, 121, 0.08);
+    box-shadow: 0 0 28px rgba(217, 184, 121, 0.08);
+}
+
+.ai-chat-empty strong {
+    font-size: 1.18rem;
+    letter-spacing: 0.01em;
+}
+
+.ai-chat-empty p {
+    max-width: 360px;
+    margin-top: 9px;
+}
+
+/* Subtle feedback animation */
+@keyframes ag-feedback-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .form-message {
+        animation: none;
+    }
+}
+/* Conversation history delete action */
+.ai-conversation-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.ai-conversation-row .ai-conversation-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-conversation-delete {
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(220, 100, 100, 0.2);
+    border-radius: 10px;
+    background: rgba(220, 80, 80, 0.07);
+    color: #e58b8b;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-conversation-delete:hover:not(:disabled) {
+    background: rgba(220, 80, 80, 0.17);
+    border-color: rgba(220, 100, 100, 0.5);
+}
+
+.ai-conversation-delete:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+/* =========================================================
+   DASHBOARD — REFINED SECTION SPACING
+========================================================= */
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+/* Consistent separation between major dashboard sections */
+.dashboard-content > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Statistics cards */
+.dashboard-stats {
+    gap: 22px;
+}
+
+/* Side-by-side dashboard panels */
+.dashboard-columns {
+    gap: 32px;
+}
+
+/* Comfortable panel interiors */
+.dashboard-panel {
+    padding: 32px;
+}
+
+/* More room between headings and content */
+.panel-heading {
+    margin-bottom: 30px;
+}
+
+/* Planetary cards */
+.planetary-section,
+.planetary-positions-section {
+    margin-top: 30px;
+}
+
+.planetary-grid,
+.planetary-cards,
+.planet-cards-grid,
+.planet-placements-grid {
+    gap: 17px;
+}
+
+/* Conversation history */
+.ai-conversation-history {
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+/* Mobile spacing */
+@media (max-width: 768px) {
+    .dashboard-content {
+        gap: 25px;
+    }
+
+    .dashboard-panel {
+        padding: 21px;
+    }
+
+    .dashboard-columns {
+        gap: 22px;
+    }
+
+    .dashboard-stats {
+        gap: 15px;
+    }
+
+    .panel-heading {
+        margin-bottom: 20px;
+    }
+
+    .planetary-grid,
+    .planetary-cards,
+    .planet-cards-grid,
+    .planet-placements-grid {
+        gap: 13px;
+    }
+}
+/* =========================================================
+   ASTROGUIDE — SUBTLE COSMIC ATMOSPHERE
+========================================================= */
+
+/* Starfield and soft nebula behind dashboard sections */
+.dashboard-content {
+    background-image:
+            radial-gradient(
+                    1px 1px at 12% 18%,
+                    rgba(255, 239, 195, 0.55) 50%,
+                    transparent 100%
+            ),
+            radial-gradient(
+                    1px 1px at 76% 12%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    transparent 100%
+            ),
+            radial-gradient(
+                    1px 1px at 42% 65%,
+                    rgba(217, 184, 121, 0.45) 50%,
+                    transparent 100%
+            ),
+            radial-gradient(
+                    1px 1px at 88% 78%,
+                    rgba(255, 255, 255, 0.35) 50%,
+                    transparent 100%
+            ),
+            radial-gradient(
+                    ellipse at 8% 5%,
+                    rgba(91, 75, 155, 0.12),
+                    transparent 38%
+            ),
+            radial-gradient(
+                    ellipse at 92% 45%,
+                    rgba(47, 89, 143, 0.10),
+                    transparent 40%
+            );
+
+    background-size:
+            260px 240px,
+            310px 280px,
+            350px 320px,
+            290px 260px,
+            100% 100%,
+            100% 100%;
+
+    background-attachment: fixed;
+    background-repeat: repeat;
+}
+
+/* Elegant ambient glow around dashboard panels */
+.dashboard-panel {
+    box-shadow:
+            0 12px 35px rgba(0, 0, 0, 0.16),
+            0 0 24px rgba(104, 91, 165, 0.045);
+}
+
+/* Special celestial glow around Kundli */
+.kundli-panel {
+    box-shadow:
+            0 12px 35px rgba(0, 0, 0, 0.18),
+            0 0 30px rgba(217, 184, 121, 0.055),
+            0 0 55px rgba(91, 75, 155, 0.045);
+}
+
+/* Gentle highlight on planetary cards */
+.planet-position-card {
+    box-shadow: 0 0 18px rgba(217, 184, 121, 0.025);
+    transition:
+            box-shadow 0.3s ease,
+            border-color 0.3s ease,
+            transform 0.3s ease;
+}
+
+.planet-position-card:hover {
+    box-shadow: 0 0 22px rgba(217, 184, 121, 0.10);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .planet-position-card,
+    .planet-artwork {
+        transition: none;
+    }
+}
+/* =========================================================
+   AI ASTROLOGER — MARKDOWN RESPONSE STYLING
+========================================================= */
+
+.ai-chat-message-content {
+    color: var(--text-primary, #eee7dc);
+    font-size: 14px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.ai-chat-message-content p {
+    margin: 0 0 14px;
+}
+
+.ai-chat-message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-chat-message-content h1,
+.ai-chat-message-content h2,
+.ai-chat-message-content h3,
+.ai-chat-message-content h4 {
+    color: var(--ag-gold, #d9b879);
+    line-height: 1.4;
+    margin: 22px 0 10px;
+}
+
+.ai-chat-message-content h1 {
+    font-size: 20px;
+}
+
+.ai-chat-message-content h2 {
+    font-size: 18px;
+}
+
+.ai-chat-message-content h3,
+.ai-chat-message-content h4 {
+    font-size: 16px;
+}
+
+.ai-chat-message-content strong {
+    color: #e7c98e;
+    font-weight: 700;
+}
+
+.ai-chat-message-content ul,
+.ai-chat-message-content ol {
+    padding-left: 24px;
+    margin: 10px 0 16px;
+}
+
+.ai-chat-message-content li {
+    margin-bottom: 7px;
+    padding-left: 3px;
+}
+
+.ai-chat-message-content li::marker {
+    color: var(--ag-gold, #d9b879);
+}
+
+.ai-chat-message-content blockquote {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--ag-gold, #d9b879);
+    background: rgba(217, 184, 121, 0.06);
+    border-radius: 0 8px 8px 0;
+}
+
+.ai-chat-message-content hr {
+    border: 0;
+    border-top: 1px solid rgba(217, 184, 121, 0.2);
+    margin: 20px 0;
+}
+
+.ai-chat-message-content code {
+    background: rgba(217, 184, 121, 0.09);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.ai-chat-message-content pre {
+    overflow-x: auto;
+    padding: 14px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.ai-chat-message-content a {
+    color: var(--ag-gold, #d9b879);
+    text-decoration: underline;
+}
+
+.ai-chat-message-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 14px 0;
+}
+
+.ai-chat-message-content th,
+.ai-chat-message-content td {
+    border: 1px solid rgba(217, 184, 121, 0.2);
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.ai-chat-message-content th {
+    color: var(--ag-gold, #d9b879);
+    background: rgba(217, 184, 121, 0.07);
+}
