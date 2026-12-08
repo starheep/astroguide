@@ -245,6 +245,9 @@ frontend/dist
 
 ## ☁️ Deployment
 
+live application URL https://astroguide-frontend.onrender.com/
+
+
 The planned hosting architecture is:
 
 | Component | Platform |
