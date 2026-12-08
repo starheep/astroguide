@@ -220,16 +220,6 @@ function getLocalToday(): string {
     return `${year}-${month}-${day}`;
 }
 
-function getCookie(name: string): string | null {
-    const cookie = document.cookie
-        .split("; ")
-        .find((item) => item.startsWith(`${name}=`));
-
-    return cookie
-        ? decodeURIComponent(cookie.substring(name.length + 1))
-        : null;
-}
-
 async function getErrorMessage(response: Response): Promise<string> {
     try {
         const data: ApiError = await response.json();
@@ -726,12 +716,11 @@ export default function Dashboard() {
                 throw new Error("Could not obtain the security token. Please retry.");
             }
 
-            const csrfToken = getCookie("XSRF-TOKEN");
+            const csrfData: { token: string } = await csrfResponse.json();
+            const csrfToken = csrfData.token;
 
             if (!csrfToken) {
-                throw new Error(
-                    "CSRF cookie was not found. Check your backend cookie and CORS configuration."
-                );
+                throw new Error("The server did not return a CSRF token. Please retry.");
             }
 
             const requestBody = {
@@ -823,10 +812,11 @@ export default function Dashboard() {
                 throw new Error("Could not obtain the security token.");
             }
 
-            const csrfToken = getCookie("XSRF-TOKEN");
+            const csrfData: { token: string } = await csrfResponse.json();
+            const csrfToken = csrfData.token;
 
             if (!csrfToken) {
-                throw new Error("CSRF cookie was not found.");
+                throw new Error("The server did not return a CSRF token. Please retry.");
             }
 
             const response = await fetch(
@@ -936,10 +926,11 @@ export default function Dashboard() {
                 throw new Error("Could not obtain the security token. Please retry.");
             }
 
-            const csrfToken = getCookie("XSRF-TOKEN");
+            const csrfData: { token: string } = await csrfResponse.json();
+            const csrfToken = csrfData.token;
 
             if (!csrfToken) {
-                throw new Error("CSRF cookie was not found. Please refresh and retry.");
+                throw new Error("The server did not return a CSRF token. Please retry.");
             }
 
             const response = await fetch(
@@ -1017,10 +1008,11 @@ export default function Dashboard() {
                 throw new Error("Could not obtain the security token. Please retry.");
             }
 
-            const csrfToken = getCookie("XSRF-TOKEN");
+            const csrfData: { token: string } = await csrfResponse.json();
+            const csrfToken = csrfData.token;
 
             if (!csrfToken) {
-                throw new Error("CSRF cookie was not found. Please refresh and retry.");
+                throw new Error("The server did not return a CSRF token. Please retry.");
             }
 
             const response = await fetch(`${API_URL}/api/ai/chat/stream`, {
